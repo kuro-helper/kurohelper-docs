@@ -11,6 +11,11 @@ const config = {
 
     return [
       {
+        source: encodeURI("/錯誤說明/快取過期"),
+        destination: encodeURI("/其他說明/快取過期"),
+        permanent,
+      },
+      {
         source: "/docs",
         destination: "/",
         permanent,
