@@ -3,11 +3,20 @@ title: 文檔首頁
 ---
 
 import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-![random-game](https://cdn.kurohelper.com/docs/kurohelper-banner.png)
+<p>
+  <ImageZoom
+    src="https://cdn.kurohelper.com/docs/kurohelper-banner.png"
+    alt="KuroHelper"
+    width={1192}
+    height={671}
+    loading="eager"
+  />
+</p>
 
-<Accordions type="multiple">
+<Accordions multiple>
   <Accordion title="最近更新(v2.12.0)">
   * 「[個人資料](/指令/個人資料)」新增「接觸最多聲優」，列出在你已完成的遊戲中配音作品數最多的 5 位聲優，作品數相同者並列<br />
   * 個人遊戲列表改為每頁最多 5 款，逐款顯示封面、品牌、遊玩狀態與完成日期，並可跳到第一頁或最後一頁<br />
