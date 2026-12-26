@@ -5,6 +5,7 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  devIndicators: false,
   output: "standalone",
   async redirects() {
     const permanent = process.env.NODE_ENV === "production";
