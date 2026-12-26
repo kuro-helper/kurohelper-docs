@@ -38,6 +38,9 @@ jobs:
       actions: write
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Fumadocs 需要完整的 Git 歷史才能判斷每篇文件的最後更新時間。
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v5

@@ -2,7 +2,10 @@ import { type InferPageType, loader } from 'fumadocs-core/source';
 import { lucideIconsPlugin } from 'fumadocs-core/source/plugins/lucide-icons';
 import { defineDocs } from 'fumadocs-mdx/macro';
 
-const docs = defineDocs({ dir: 'content/docs' });
+const docs = defineDocs({
+  dir: 'content/docs',
+  docs: { lastModified: true },
+});
 
 // See https://fumadocs.dev/docs/headless/source-api for more info
 export const source = loader({
