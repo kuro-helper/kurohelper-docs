@@ -1,6 +1,8 @@
-import { docs } from 'collections/server';
 import { type InferPageType, loader } from 'fumadocs-core/source';
-import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
+import { lucideIconsPlugin } from 'fumadocs-core/source/plugins/lucide-icons';
+import { defineDocs } from 'fumadocs-mdx/macro';
+
+const docs = defineDocs({ dir: 'content/docs' });
 
 // See https://fumadocs.dev/docs/headless/source-api for more info
 export const source = loader({
@@ -9,12 +11,15 @@ export const source = loader({
   plugins: [lucideIconsPlugin()],
 });
 
-export function getPageImage(page: InferPageType<typeof source>) {
-  const segments = [...page.slugs, 'image.png'];
+// Fumadocs 已編碼中文路徑，Next.js 產生靜態頁面時會再編碼一次。
+export function getStaticSlugs(page: InferPageType<typeof source>) {
+  return page.slugs.map(decodeURIComponent);
+}
 
+export function getPageImage(page: InferPageType<typeof source>) {
   return {
-    segments,
-    url: `/og/docs/${segments.join('/')}`,
+    segments: [...getStaticSlugs(page), 'image.png'],
+    url: `/og/docs/${[...page.slugs, 'image.png'].join('/')}`,
   };
 }
 
